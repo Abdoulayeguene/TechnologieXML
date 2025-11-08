@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- this is a note-->
+<notes>
+    <note date="3 janvier">
+        <to>Bob</to>
+        <from>Alice</from>
+        <heading>Reminder</heading>
+        <body>Don't forget me this weeking !</body>
+    </note>
+    <note date="5 Janvier"  > <!-- This is another note-->
+        <to>Alice</to>
+        <from>Bob</from>
+        <body>No problem et see you soon.</body>
+    </note> <note />
+</notes> 

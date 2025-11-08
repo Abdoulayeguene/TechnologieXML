@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mon_cv>
+    <informations_personnelles>
+        <nom>Guene</nom>
+        <prenom>Abdoulaye</prenom>
+        <adresse>
+            <rue>Ouest Foire</rue>
+            <ville>Dakar</ville>
+            <code_postal>11900</code_postal>
+            <pays>Senegal</pays>
+        </adresse>
+        <contact>
+            <telephone>+33 1 23 45 67 89</telephone>
+            <email>abdoulaye.guene@example.com</email>
+        </contact>
+    </informations_personnelles>
+
+    <profil>
+        <description>informatique</description>
+    </profil>
+
+    <formation>
+        <diplome>
+            <intitule>Master en Informatique</intitule>
+            <etablissement>UCAD</etablissement>
+            <annee>2025</annee>
+            <master>TDSI</master>
+        </diplome>
+        <diplome>
+            <intitule>LPTI</intitule>
+            <etablissement>ESMT</etablissement>
+            <annee>2018</annee>
+            <mention>Assez Bien</mention>
+        </diplome>
+    </formation>
+
+    <experience_professionnelle>
+        <poste type="CDI" lieu="Dakar">
+            <titre>IT</titre>
+            <entreprise>AfricTivistes</entreprise>
+            <periode>
+                <debut>2022</debut>
+                <fin>Présent</fin>
+            </periode>
+            <description>Développement d'applications wordpress.</description>
+            <technologies>
+                <technologie>GithUp</technologie>
+                <technologie>GitKraken</technologie>
+                <technologie>FrameWork Astro</technologie>
+                <technologie>VSCode</technologie>
+            </technologies>
+        </poste>
+    </experience_professionnelle>
+
+    <competences>
+        <categorie nom="Langages de programmation">
+            <competence>JavaScript</competence>
+            <competence>Python</competence>
+            <competence>Java</competence>
+            <competence>PHP</competence>
+        </categorie>
+        <categorie nom="Bases de données">
+            <competence>MySQL</competence>
+            <competence>PostgreSQL</competence>
+        </categorie>
+        <categorie nom="Outils">
+            <competence>Git</competence>
+            <competence>Docker</competence>
+            <competence>VS Code</competence>
+        </categorie>
+    </competences>
+
+    <langues>
+        <langue niveau="Parlé">
+            <nom>Français</nom>
+        </langue>
+        <langue niveau="Courant">
+            <nom>Anglais</nom>
+        </langue>
+        <langue niveau="Intermédiaire">
+            <nom>Espagnol</nom>
+        </langue>
+    </langues>
+
+    <projets>
+        <projet>
+            <nom>Application Site vitrine</nom>
+            <description>Développement d'une plateforme d'information.</description>
+            <technologies>WORDPRESS</technologies>
+            <lien>https://github.com/mon-projet</lien>
+        </projet>
+        <projet>
+            <nom>Application de Gestion de Tâches</nom>
+            <description>Application web pour organiser et suivre les tâches quotidiennes.</description>
+            <technologies>Next.js</technologies>
+            <lien>https://github.com/mon-projet-todo</lien>
+        </projet>
+    </projets>
+
+    <certifications>
+        <certification>
+            <nom>SOC level 1</nom>
+            <organisme>TryHackMe</organisme>
+            <date>2025</date>
+        </certification>
+        <certification>
+            <nom>Google Cloud Professional</nom>
+            <organisme>Google</organisme>
+            <date>2025</date>
+        </certification>
+    </certifications>
+
+    <interets>
+        <interet>Sport</interet>
+        <interet>Musique</interet>
+        <interet>Voyages</interet>
+    </interets>
+</mon_cv> 

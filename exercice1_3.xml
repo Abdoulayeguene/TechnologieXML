@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<personnes>
+    <personne>
+        <civilite>Mr</civilite>
+        <nom>Touré</nom>
+        <prenom>Ousmane</prenom>
+        <date_naissance>29 Fevrier 1960</date_naissance>
+        <lieu_naissance>Dakar</lieu_naissance>
+        <ville_residence>Thies</ville_residence>
+    </personne>
+    
+    <personne>
+        <civilite>Mme</civilite>
+        <nom>Sene</nom>
+        <prenom>Alimatou</prenom>
+        <date_naissance>12 Juin 2000</date_naissance>
+        <lieu_naissance>Tamba</lieu_naissance>
+        <ville_residence>Dakar</ville_residence>
+    </personne>
+    
+    <personne>
+        <civilite>Mr</civilite>
+        <nom>Dansokho</nom>
+        <prenom>Omar</prenom>
+        <date_naissance>23 Decembre 1998</date_naissance>
+        <lieu_naissance>Ziguinchor</lieu_naissance>
+        <ville_residence>Kaolack</ville_residence>
+    </personne>
+</personnes> 

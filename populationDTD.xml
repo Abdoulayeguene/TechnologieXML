@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  DÉCLARATION XML : 
+  - version="1.0" : spécifie la version du standard XML utilisée
+  - encoding="utf-8" : définit l'encodage des caractères (UTF-8 permet d'utiliser tous les caractères)
+-->
+
+<!DOCTYPE population [
+  <!-- 
+    DÉCLARATION DOCTYPE : 
+    - Définit le type de document et le nom de l'élément racine (population)
+    - Toutes les règles de la DTD sont définies entre les crochets []
+  -->
+
+  <!-- 
+    DÉCLARATION DE L'ÉLÉMENT RACINE :
+    - <!ELEMENT population (personne+)> 
+    - Signifie que l'élément "population" doit contenir au moins une personne (le + signifie "un ou plusieurs")
+    - C'est l'élément racine du document XML
+  -->
+  <!ELEMENT population (personne+)>
+  
+  <!-- 
+    DÉCLARATION DE L'ÉLÉMENT PERSONNE :
+    - <!ELEMENT personne (nom, dateNaissance, genre, pere?, mere?)>
+    - Définit la structure d'une personne avec ses éléments enfants dans l'ordre :
+      * nom : obligatoire (pas de ?)
+      * dateNaissance : obligatoire
+      * genre : obligatoire
+      * pere? : optionnel (le ? signifie "zéro ou un")
+      * mere? : optionnel
+    - L'ordre des éléments doit être respecté dans le XML
+  -->
+  <!ELEMENT personne (nom, dateNaissance, genre, pere?, mere?)>
+  
+  <!-- 
+    DÉCLARATION DES ÉLÉMENTS SIMPLES :
+    - #PCDATA signifie "Parsed Character Data" (données de caractères parsées)
+    - Ces éléments contiennent uniquement du texte, pas d'autres éléments enfants
+  -->
+  <!ELEMENT nom (#PCDATA)>
+  <!-- nom : contient le nom complet de la personne (texte uniquement) -->
+  
+  <!ELEMENT dateNaissance (#PCDATA)>
+  <!-- dateNaissance : contient la date de naissance au format texte (ex: "1950-05-15") -->
+  
+  <!ELEMENT genre (#PCDATA)>
+  <!-- genre : contient le genre de la personne (ex: "M" pour masculin, "F" pour féminin) -->
+  
+  <!ELEMENT pere (#PCDATA)>
+  <!-- pere : contient le nom du père (texte) et peut avoir un attribut idref pour référencer l'ID du père -->
+  
+  <!ELEMENT mere (#PCDATA)>
+  <!-- mere : contient le nom de la mère (texte) et peut avoir un attribut idref pour référencer l'ID de la mère -->
+  
+  <!-- 
+    DÉCLARATION DES ATTRIBUTS :
+    - <!ATTLIST nomElement nomAttribut type valeur>
+    - Définit les attributs que peuvent avoir les éléments
+  -->
+  
+  <!ATTLIST personne id ID #REQUIRED>
+  <!-- 
+    Attribut "id" pour l'élément "personne" :
+    - ID : type spécial qui garantit l'unicité (chaque ID doit être unique dans le document)
+    - #REQUIRED : l'attribut est obligatoire (chaque personne doit avoir un id)
+    - Exemple d'utilisation : <personne id="p1">
+  -->
+  
+  <!ATTLIST pere idref IDREF #IMPLIED>
+  <!-- 
+    Attribut "idref" pour l'élément "pere" :
+    - IDREF : type qui référence un ID existant dans le document
+    - #IMPLIED : l'attribut est optionnel
+    - Permet de créer un lien vers la personne qui est le père
+    - Exemple : <pere idref="p1"> fait référence à <personne id="p1">
+  -->
+  
+  <!ATTLIST mere idref IDREF #IMPLIED>
+  <!-- 
+    Attribut "idref" pour l'élément "mere" :
+    - Même principe que pour "pere"
+    - Permet de référencer la personne qui est la mère
+    - Exemple : <mere idref="m1"> fait référence à <personne id="m1">
+  -->
+]>
+
+<!-- ============================================ -->
+<!-- PARTIE XML : DONNÉES DE LA POPULATION       -->
+<!-- ============================================ -->
+
+<!-- 
+  ÉLÉMENT RACINE : <population>
+  - Contient toutes les personnes de la population
+  - Doit respecter la DTD définie ci-dessus
+-->
+<population>
+  
+  <!-- ============================================ -->
+  <!-- FAMILLE 1 : Les Dupont                      -->
+  <!-- ============================================ -->
+  
+  <!-- 
+    GRAND-PÈRE 1 : Jean Dupont
+    - id="gp1" : identifiant unique (gp = grand-père)
+    - Pas de parents définis (c'est un ancêtre)
+    - Il sera le grand-père d'Alice via son fils Pierre
+  -->
+  <personne id="gp1">
+    <nom>Jean Dupont</nom>
+    <dateNaissance>1950-05-15</dateNaissance>
+    <genre>M</genre>
+    <!-- Note : pas d'éléments pere et mere car ils sont optionnels (?) -->
+  </personne>
+  
+  <!-- 
+    GRAND-MÈRE 1 : Marie Dupont
+    - id="gm1" : identifiant unique (gm = grand-mère)
+    - Épouse de Jean Dupont
+    - Elle sera la grand-mère d'Alice via son fils Pierre
+  -->
+  <personne id="gm1">
+    <nom>Marie Dupont</nom>
+    <dateNaissance>1952-08-20</dateNaissance>
+    <genre>F</genre>
+  </personne>
+  
+  <!-- 
+    PÈRE 1 : Pierre Dupont
+    - id="p1" : identifiant unique (p = père)
+    - Fils de Jean (gp1) et Marie (gm1)
+    - L'attribut idref="gp1" dans <pere> crée un lien vers <personne id="gp1">
+    - L'attribut idref="gm1" dans <mere> crée un lien vers <personne id="gm1">
+    - Il sera le père d'Alice
+  -->
+  <personne id="p1">
+    <nom>Pierre Dupont</nom>
+    <dateNaissance>1975-03-10</dateNaissance>
+    <genre>M</genre>
+    <!-- Référence vers le grand-père (Jean) via son ID -->
+    <pere idref="gp1">Jean Dupont</pere>
+    <!-- Référence vers la grand-mère (Marie) via son ID -->
+    <mere idref="gm1">Marie Dupont</mere>
+  </personne>
+  
+  <!-- 
+    MÈRE 1 : Sophie Martin
+    - id="m1" : identifiant unique (m = mère)
+    - Pas de parents définis dans cet exemple
+    - Elle sera la mère d'Alice
+  -->
+  <personne id="m1">
+    <nom>Sophie Martin</nom>
+    <dateNaissance>1978-11-25</dateNaissance>
+    <genre>F</genre>
+  </personne>
+  
+  <!-- 
+    ENFANT 1 : Alice Dupont
+    - id="e1" : identifiant unique (e = enfant)
+    - Fille de Pierre (p1) et Sophie (m1)
+    - Petite-fille de Jean (gp1) via son père Pierre
+    - C'est l'un des deux enfants requis par l'exercice
+    - Son grand-père paternel est Jean Dupont (gp1)
+  -->
+  <personne id="e1">
+    <nom>Alice Dupont</nom>
+    <dateNaissance>2005-07-12</dateNaissance>
+    <genre>F</genre>
+    <!-- Référence vers le père (Pierre) via son ID -->
+    <pere idref="p1">Pierre Dupont</pere>
+    <!-- Référence vers la mère (Sophie) via son ID -->
+    <mere idref="m1">Sophie Martin</mere>
+  </personne>
+  
+  <!-- ============================================ -->
+  <!-- FAMILLE 2 : Les Bernard                      -->
+  <!-- ============================================ -->
+  
+  <!-- 
+    GRAND-PÈRE 2 : Robert Bernard
+    - id="gp2" : identifiant unique
+    - Pas de parents définis
+    - Il sera le grand-père de Lucas via son fils Marc
+    - IMPORTANT : C'est un GRAND-PÈRE DIFFÉRENT de Jean Dupont (gp1)
+    - Cela satisfait la contrainte : "deux enfants n'ayant pas le même grand-père"
+  -->
+  <personne id="gp2">
+    <nom>Robert Bernard</nom>
+    <dateNaissance>1948-02-18</dateNaissance>
+    <genre>M</genre>
+  </personne>
+  
+  <!-- 
+    GRAND-MÈRE 2 : Claire Bernard
+    - id="gm2" : identifiant unique
+    - Épouse de Robert Bernard
+    - Elle sera la grand-mère de Lucas via son fils Marc
+  -->
+  <personne id="gm2">
+    <nom>Claire Bernard</nom>
+    <dateNaissance>1950-09-30</dateNaissance>
+    <genre>F</genre>
+  </personne>
+  
+  <!-- 
+    PÈRE 2 : Marc Bernard
+    - id="p2" : identifiant unique
+    - Fils de Robert (gp2) et Claire (gm2)
+    - L'attribut idref="gp2" référence le grand-père Robert
+    - L'attribut idref="gm2" référence la grand-mère Claire
+    - Il sera le père de Lucas
+  -->
+  <personne id="p2">
+    <nom>Marc Bernard</nom>
+    <dateNaissance>1976-06-05</dateNaissance>
+    <genre>M</genre>
+    <!-- Référence vers le grand-père (Robert) via son ID -->
+    <pere idref="gp2">Robert Bernard</pere>
+    <!-- Référence vers la grand-mère (Claire) via son ID -->
+    <mere idref="gm2">Claire Bernard</mere>
+  </personne>
+  
+  <!-- 
+    MÈRE 2 : Julie Moreau
+    - id="m2" : identifiant unique
+    - Pas de parents définis dans cet exemple
+    - Elle sera la mère de Lucas
+  -->
+  <personne id="m2">
+    <nom>Julie Moreau</nom>
+    <dateNaissance>1979-04-14</dateNaissance>
+    <genre>F</genre>
+  </personne>
+  
+  <!-- 
+    ENFANT 2 : Lucas Bernard
+    - id="e2" : identifiant unique
+    - Fils de Marc (p2) et Julie (m2)
+    - Petit-fils de Robert (gp2) via son père Marc
+    - C'est le deuxième enfant requis par l'exercice
+    - Son grand-père paternel est Robert Bernard (gp2)
+    - 
+    CONTRAINTE RESPECTÉE :
+    - Alice (e1) a pour grand-père : Jean Dupont (gp1)
+    - Lucas (e2) a pour grand-père : Robert Bernard (gp2)
+    - Les deux enfants ont des grands-pères DIFFÉRENTS ✓
+  -->
+  <personne id="e2">
+    <nom>Lucas Bernard</nom>
+    <dateNaissance>2007-12-03</dateNaissance>
+    <genre>M</genre>
+    <!-- Référence vers le père (Marc) via son ID -->
+    <pere idref="p2">Marc Bernard</pere>
+    <!-- Référence vers la mère (Julie) via son ID -->
+    <mere idref="m2">Julie Moreau</mere>
+  </personne>
+  
+</population>
+<!-- 
+  FIN DE L'ÉLÉMENT RACINE
+  Le document XML est maintenant complet et valide selon la DTD définie.
+-->

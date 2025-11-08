@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<personnes>
+    <personne sexe="homme">
+        <prenom>Ousmane</prenom>
+        <nom>Deme</nom>
+        <date_naissance>29 Fevrier 1960</date_naissance>
+        <adresse>
+            <ville>Dakar</ville>
+            <rue>Medina</rue>
+            <cp>11900</cp>
+        </adresse>
+    </personne>
+    
+    <personne sexe="femme">
+        <prenom>Aisha</prenom>
+        <nom>Sow</nom>
+        <datedeN>1 Janvier 2000</datedeN>
+        <adresse>
+            <ville>Dakar</ville>
+            <rue>Pikine</rue>
+        </adresse>
+    </personne>
+    <personne sexe="homme">
+        <prenom>Abdoulaye</prenom>
+        <prenom>Samb</prenom>
+        <nom>Mbaye</nom>
+        <datedeN>23 Decembre 2005</datedeN>
+        <adresse>
+            <ville>Dakat</ville>
+            <rue>Ziguinchor</rue>
+        </adresse>
+    </personne>
+    <personne sexe="femme">
+        <prenom>Billy</prenom>
+        <nom>Sall</nom>
+        <datedeN>15 Juin 2003</datedeN>
+        <adresse>
+            <ville>Dakar</ville>
+            <rue>Pikine</rue>
+            <cp>11900</cp>
+        </adresse>
+    </personne>
+</personnes> 
